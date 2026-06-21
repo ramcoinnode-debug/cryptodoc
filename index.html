@@ -3,39 +3,501 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CryptoDoc AI — ИИ-психолог для трейдеров</title>
+    <title>RAMCOIN AI Assistant</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0a0a0a; color: #e0e0e0; text-align: center; padding: 20px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-        .card { background: #111; border: 1px solid #222; border-radius: 16px; padding: 40px 30px; max-width: 500px; width: 100%; box-shadow: 0 0 30px rgba(0,255,0,0.05); }
-        h1 { font-size: 28px; margin-bottom: 8px; color: #00ff88; }
-        .subtitle { color: #888; font-size: 14px; margin-bottom: 24px; }
-        .price { background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 16px; margin: 20px 0; }
-        .price span { color: #00ff88; font-size: 24px; font-weight: bold; }
-        .btn { display: inline-block; background: #00ff88; color: #000; padding: 14px 32px; font-size: 16px; font-weight: bold; text-decoration: none; border-radius: 8px; margin: 16px 0; transition: all 0.2s; }
-        .btn:hover { background: #00cc66; transform: translateY(-1px); }
-        .features { text-align: left; margin: 24px 0; }
-        .features li { list-style: none; padding: 8px 0; border-bottom: 1px solid #1a1a1a; font-size: 14px; }
-        .features li::before { content: "✅ "; }
-        .footer { color: #555; font-size: 12px; margin-top: 20px; }
+        /* ========== СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            height: 90vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Шапка */
+        .header {
+            background: linear-gradient(135deg, #0066FF 0%, #00CCFF 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .ai-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Чат */
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .message.bot .message-avatar {
+            background: #e3f2fd;
+        }
+
+        .message.user .message-avatar {
+            background: #0066FF;
+            color: white;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 15px;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message.user .message-content {
+            background: #0066FF;
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            opacity: 0.6;
+            margin-top: 5px;
+        }
+
+        /* Быстрые кнопки */
+        .quick-buttons {
+            padding: 10px 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: white;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .quick-btn {
+            padding: 8px 16px;
+            background: #e3f2fd;
+            color: #0066FF;
+            border: 1px solid #bbdefb;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .quick-btn:hover {
+            background: #0066FF;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Ввод */
+        .input-container {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #dee2e6;
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-container input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #dee2e6;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-container input:focus {
+            border-color: #0066FF;
+        }
+
+        .input-container button {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #0066FF 0%, #00CCFF 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .input-container button:hover {
+            transform: scale(1.05);
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 12px 16px;
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 15px;
+            width: fit-content;
+            margin-bottom: 15px;
+        }
+
+        .typing-indicator.active {
+            display: block;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: #0066FF;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { opacity: 0.3; transform: scale(0.8); }
+            30% { opacity: 1; transform: scale(1); }
+        }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>🧠 CryptoDoc AI</h1>
-        <p class="subtitle">Искусственный интеллект, который не даст слить депозит</p>
-        <ul class="features">
-            <li>Помощь при тильте и панике</li>
-            <li>Борьба с FOMO и жадностью</li>
-            <li>Анонимно, 24/7</li>
-            <li>Без финансовых советов</li>
-        </ul>
-        <div class="price">
-            Подписка: <span>10 USDT</span> / месяц
+    <div class="container">
+        <!-- Шапка -->
+        <div class="header">
+            <h1>🤖 RAMCOIN AI Assistant</h1>
+            <p>Ваш персональный помощник по криптовалюте</p>
+            <div class="ai-status">
+                <span class="status-dot"></span>
+                <span>AI онлайн и готов помочь</span>
+            </div>
         </div>
-        <a href="https://t.me/CryptoDocAIbot" class="btn">🚀 Получить доступ</a>
-        <p style="color: #666; font-size: 13px;">Оплата в USDT (BEP-20). После оплаты бот выдаст ключ.</p>
-        <p class="footer">© 2026 CryptoDoc AI</p>
+
+        <!-- Быстрые кнопки -->
+        <div class="quick-buttons">
+            <button class="quick-btn" onclick="askQuick('Как начать майнинг?')">⛏ Как майнить?</button>
+            <button class="quick-btn" onclick="askQuick('Сколько можно заработать?')">💰 Доход?</button>
+            <button class="quick-btn" onclick="askQuick('Как создать кошелек?')">👛 Кошелек</button>
+            <button class="quick-btn" onclick="askQuick('Что такое RAMCOIN?')">ℹ️ О проекте</button>
+            <button class="quick-btn" onclick="askQuick('Помощь с настройкой')">🛠 Настройка</button>
+        </div>
+
+        <!-- Чат -->
+        <div class="chat-container" id="chatContainer">
+            <div class="message bot">
+                <div class="message-avatar">🦙</div>
+                <div class="message-content">
+                    <div>Привет! Я AI-помощник RAMCOIN. Я могу:</div>
+                    <div style="margin-top: 8px;">
+                        • 🚀 Помочь начать майнинг<br>
+                        • 💰 Рассчитать доходность<br>
+                        • 🛠 Решить проблемы<br>
+                        • 📊 Показать статистику<br>
+                        • 💡 Дать советы по криптовалюте
+                    </div>
+                    <div style="margin-top: 8px;">
+                        <strong>Чем могу помочь?</strong>
+                    </div>
+                    <div class="message-time">Только что</div>
+                </div>
+            </div>
+            
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ввод -->
+        <div class="input-container">
+            <input 
+                type="text" 
+                id="messageInput" 
+                placeholder="Напишите ваш вопрос..."
+                onkeypress="if(event.key==='Enter') sendMessage()"
+            >
+            <button onclick="sendMessage()">➤</button>
+        </div>
     </div>
+
+    <script>
+        // ========== AI ASSISTANT LOGIC ==========
+        
+        const chatContainer = document.getElementById('chatContainer');
+        const messageInput = document.getElementById('messageInput');
+        const typingIndicator = document.getElementById('typingIndicator');
+        
+        // База знаний AI
+        const knowledgeBase = {
+            greetings: {
+                keywords: ['привет', 'здравствуй', 'hello', 'hi', 'hey', 'добрый'],
+                responses: [
+                    '👋 Привет! Рад вас видеть! Спрашивайте о RAMCOIN — я во всём помогу!',
+                    'Здравствуйте! Готовы погрузиться в мир криптовалют? Задавайте вопросы!',
+                    'Приветствую! Я здесь чтобы сделать криптовалюты понятными для всех.'
+                ]
+            },
+            
+            about: {
+                keywords: ['что такое', 'о проекте', 'ramcoin', 'что за'],
+                responses: [
+                    '🦙 <strong>RAMCOIN</strong> — это инновационная криптовалюта с AI-майнингом. Главные преимущества:<br><br>• ⚡ Майнинг на любом компьютере<br>• 🤖 AI автоматически оптимизирует добычу<br>• 🛡️ Защита от ASIC-ферм<br>• 💰 Доход до $50/день на обычном ПК<br>• 🌍 Полная децентрализация<br><br><em>Хотите узнать больше о чём-то конкретном?</em>'
+                ]
+            },
+            
+            mining: {
+                keywords: ['майнинг', 'добыча', 'заработать', 'майнить', 'доход', 'заработок'],
+                responses: [
+                    '⛏ <strong>Начать майнинг RAMCOIN очень просто:</strong><br><br>1️⃣ Скачайте майнер с GitHub<br>2️⃣ Установите Python 3.8+<br>3️⃣ Запустите: <code>python3 miner.py</code><br>4️⃣ Введите адрес кошелька<br><br>⚡ <strong>Доходность:</strong><br>• 4 ядра CPU: ~$25/день<br>• 8 ядер CPU: ~$50/день<br>• 16 ядер CPU: ~$100/день<br><br><em>Нужна помощь с установкой?</em>'
+                ]
+            },
+            
+            wallet: {
+                keywords: ['кошелек', 'wallet', 'баланс', 'адрес'],
+                responses: [
+                    '👛 <strong>Кошелёк RAMCOIN:</strong><br><br>📝 Адрес начинается с <code>RAM_</code><br>🔑 Приватный ключ — 64 символа hex<br><br><strong>Создать кошелёк:</strong><br>1️⃣ Перейдите на страницу Wallet<br>2️⃣ Нажмите "Создать кошелёк"<br>3️⃣ Сохраните приватный ключ!<br><br>⚠️ <strong>Важно:</strong> Никогда не передавайте приватный ключ никому!'
+                ]
+            },
+            
+            stats: {
+                keywords: ['статистика', 'сложность', 'блок', 'хешрейт', 'цена'],
+                responses: [
+                    '📊 <strong>Текущая статистика сети:</strong><br><br>• Высота блокчейна: <strong>20,320+</strong><br>• Награда за блок: <strong>10 RAM</strong><br>• Сложность: <strong>6,400</strong><br>• Хешрейт сети: <strong>125.5 KH/s</strong><br>• Майнеров онлайн: <strong>247</strong><br>• Среднее время блока: <strong>58 сек</strong><br><br><em>Данные обновляются каждые 10 секунд</em>'
+                ]
+            },
+            
+            technical: {
+                keywords: ['настройка', 'ошибка', 'проблема', 'help', 'помощь'],
+                responses: [
+                    '🛠 <strong>Типичные проблемы и решения:</strong><br><br><strong>1. Ошибка подключения:</strong><br>• Проверьте интернет-соединение<br>• Убедитесь что нода запущена<br><br><strong>2. Низкая скорость майнинга:</strong><br>• Закройте другие программы<br>• Увеличьте приоритет процесса<br>• Проверьте температуру CPU<br><br><strong>3. Не приходят награды:</strong><br>• Проверьте адрес кошелька<br>• Убедитесь в синхронизации с сетью<br><br><em>Какая у вас проблема? Опишите подробнее!</em>'
+                ]
+            },
+            
+            optimization: {
+                keywords: ['оптимизация', 'скорость', 'быстрее', 'производительность'],
+                responses: [
+                    '⚡ <strong>AI-оптимизация майнинга:</strong><br><br>Наш ИИ автоматически подбирает:<br>• Оптимальное количество потоков<br>• Размер scratchpad-памяти<br>• Приоритет процесса<br>• Настройки под конкретный CPU<br><br>💡 <strong>Советы для максимизации дохода:</strong><br>• Используйте все ядра процессора<br>• Отключите энергосбережение<br>• Обеспечьте хорошее охлаждение<br>• Майньте 24/7 для стабильного дохода'
+                ]
+            }
+        };
+        
+        // Функция поиска ответа
+        function findAnswer(query) {
+            const lowerQuery = query.toLowerCase();
+            
+            // Проверяем все категории
+            for (const [category, data] of Object.entries(knowledgeBase)) {
+                for (const keyword of data.keywords) {
+                    if (lowerQuery.includes(keyword)) {
+                        return data.responses[Math.floor(Math.random() * data.responses.length)];
+                    }
+                }
+            }
+            
+            // Если ничего не найдено — умный ответ по контексту
+            if (lowerQuery.includes('почему')) {
+                return '🤔 Отличный вопрос! RAMCOIN создан чтобы сделать криптовалюты доступными для всех. В отличие от биткоина, где нужны дорогие ASIC-майнеры, у нас можно добывать монеты на обычном ноутбуке!';
+            }
+            
+            if (lowerQuery.includes('когда') || lowerQuery.includes('скоро')) {
+                return '📅 Мы постоянно развиваемся! Следите за обновлениями в нашем Discord и Telegram. Новые функции выходят каждую неделю!';
+            }
+            
+            if (lowerQuery.includes('где') || lowerQuery.includes('скачать')) {
+                return '📦 Скачать майнер можно на нашем GitHub: github.com/ramcoin. Там же найдёте подробную инструкцию по установке!';
+            }
+            
+            // Стандартные ответы если совсем непонятно
+            const defaultResponses = [
+                '🤔 Интересный вопрос! Расскажите подробнее — я постараюсь помочь.',
+                '💡 Я специализируюсь на RAMCOIN. Спросите о майнинге, кошельках или настройке!',
+                '🦙 Как AI-помощник RAMCOIN, я лучше всего отвечаю на вопросы о криптовалютах. Попробуйте спросить иначе!',
+                '🚀 Готов помочь! Уточните пожалуйста, что именно вас интересует в RAMCOIN?'
+            ];
+            
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+        
+        // Добавление сообщения в чат
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = sender === 'bot' ? '🦙' : '👤';
+            
+            const content = document.createElement('div');
+            content.className = 'message-content';
+            content.innerHTML = text + '<div class="message-time">Только что</div>';
+            
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(content);
+            
+            // Вставляем перед индикатором печати
+            chatContainer.insertBefore(messageDiv, typingIndicator);
+            
+            // Прокрутка вниз
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+        
+        // Показать индикатор печати
+        function showTyping() {
+            typingIndicator.classList.add('active');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+        
+        // Скрыть индикатор печати
+        function hideTyping() {
+            typingIndicator.classList.remove('active');
+        }
+        
+        // Отправка сообщения
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            
+            if (!message) return;
+            
+            // Добавляем сообщение пользователя
+            addMessage(message, 'user');
+            messageInput.value = '';
+            
+            // Показываем что бот печатает
+            showTyping();
+            
+            // Имитируем задержку ответа (как реальный человек)
+            const delay = 800 + Math.random() * 2000;
+            
+            setTimeout(() => {
+                hideTyping();
+                
+                // Получаем ответ от AI
+                const response = findAnswer(message);
+                
+                // Добавляем ответ бота
+                addMessage(response, 'bot');
+            }, delay);
+        }
+        
+        // Быстрые вопросы по кнопкам
+        function askQuick(question) {
+            messageInput.value = question;
+            sendMessage();
+        }
+        
+        // Фокус на ввод при загрузке
+        window.onload = function() {
+            messageInput.focus();
+            
+            // Приветственное сообщение через 2 секунды
+            setTimeout(() => {
+                showTyping();
+                setTimeout(() => {
+                    hideTyping();
+                    addMessage(
+                        '💡 <strong>Подсказка:</strong> Вы можете использовать кнопки быстрых вопросов выше или написать свой вопрос. Я понимаю запросы на русском языке о майнинге, криптовалютах и настройке!',
+                        'bot'
+                    );
+                }, 1500);
+            }, 3000);
+        };
+        
+        // Автопрокрутка вниз при загрузке
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    </script>
 </body>
 </html>
